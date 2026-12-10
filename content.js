@@ -22,8 +22,8 @@ window.SITE = {
   // The three cards on the homepage (*_zh = Chinese homepage)
   sections: {
     photo: { title: "Photography", title_zh: "照片", blurb: "Moments I found peculiar or just quirky.", blurb_zh: "一些或许好玩的瞬间。", cover: "images/000001.jpg" },
-    essay: { title: "Essays", title_zh: "文章", blurb: "Pictures are my first language, but sometimes I write too :)", blurb_zh: "偶尔我也写点东西。", cover: "images/000014.jpg" },
-    video: { title: "Videos", title_zh: "视频", blurb: "This page will be intentionally left blank until I actually get a film done.", blurb_zh: "还没拍出来，先占个位置。", cover: "", emptyNote: "Intentionally left blank.", emptyNote_zh: "此处留白。" }
+    essay: { title: "Essays", title_zh: "文章", blurb: "Sometimes I write too :)", blurb_zh: "偶尔我也写点东西。", cover: "images/000014.jpg" },
+    video: { title: "Videos", title_zh: "视频", blurb: "This page will be intentionally left blank until I actually get seomthing done.", blurb_zh: "还没拍出来，先占个位置。", cover: "", emptyNote: "Intentionally left blank.", emptyNote_zh: "此处留白。" }
   },
 
   // Photo projects and essays. Titles/texts are shown as-is in both languages.

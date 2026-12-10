@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More — Jiarui Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;family=Noto+Sans+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>body{margin:0;background:#f7f8f9;color:#1c2126;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:#4a6f8a}img{display:block}</style>
+</helmet>
+<div style="min-height:100vh;background:#f7f8f9;color:#1c2126;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif">
+  <div style="border-bottom:1px solid #e3e7eb">
+    <header style="max-width:1240px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between">
+      <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+        <a href="Home.dc.html" style="font-size:15px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Jiarui Liang</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500;letter-spacing:0.04em">
+          <a href="More.dc.html?type=photo">Photography</a>
+          <a href="More.dc.html?type=essay">Essays</a>
+          <a href="More.dc.html">More</a>
+          <a href="Home.dc.html#about">About</a>
+          <a href="{{ otherLang }}">中文</a>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ isZh }}" hint-placeholder-val="{{ false }}">
+        <a href="Home.dc.html?lang=zh" style="font-size:16px;font-weight:500;letter-spacing:0.2em">梁家瑞</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500;letter-spacing:0.08em">
+          <a href="More.dc.html?type=photo&amp;lang=zh">照片</a>
+          <a href="More.dc.html?type=essay&amp;lang=zh">文章</a>
+          <a href="More.dc.html?lang=zh">更多</a>
+          <a href="Home.dc.html?lang=zh#about">关于我</a>
+          <a href="{{ otherLang }}">English</a>
+        </nav>
+      </sc-if>
+    </header>
+  </div>
+
+  <section data-screen-label="Catalog" style="max-width:1240px;margin:0 auto;padding:clamp(48px,9vw,88px) clamp(20px,4vw,32px) 0">
+    <div style="font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670;margin-bottom:20px">{{ t.eyebrow }}</div>
+    <h1 style="margin:0 0 clamp(28px,5vw,44px);font-size:clamp(36px,5.6vw,72px);line-height:1.05;font-weight:300;letter-spacing:-0.035em">{{ t.title }}</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:64px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+        <sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ c.onClick }}" style="font:inherit;cursor:pointer;padding:8px 18px;border-radius:999px;border:1px solid #1c2126;background:#1c2126;color:#f7f8f9;display:flex;gap:8px">{{ c.label }}<span style="opacity:0.6">{{ c.count }}</span></button>
+        </sc-if>
+        <sc-if value="{{ c.inactive }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ c.onClick }}" style="font:inherit;cursor:pointer;padding:8px 18px;border-radius:999px;border:1px solid #d3d9df;background:transparent;color:#1c2126;display:flex;gap:8px" style-hover="border-color:#1c2126">{{ c.label }}<span style="color:#5d6670">{{ c.count }}</span></button>
+        </sc-if>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid #1c2126;padding:64px 0;font-size:22px;font-weight:300;color:#5d6670">{{ emptyNote }}</div>
+    </sc-if>
+
+    <div style="display:flex;flex-direction:column;gap:64px">
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+        <div style="border-top:1px solid #1c2126;display:grid;grid-template-columns:{{ groupCols }};gap:0 24px">
+          <div style="padding-top:18px;font-size:13px;font-weight:500;letter-spacing:0.14em">{{ g.year }}</div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <a href="{{ it.href }}" target="{{ it.target }}" style="display:grid;grid-template-columns:{{ rowCols }};gap:{{ rowGap }};align-items:center;padding:20px 0;border-bottom:1px solid #e3e7eb">
+                <sc-if value="{{ it.hasCover }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:100%;aspect-ratio:4/3;overflow:hidden;background:#e9ecef"><div style="width:100%;height:100%;background:#e9ecef center/cover no-repeat;background-image:{{ it.coverBg }}"></div></div>
+                </sc-if>
+                <sc-if value="{{ it.noCover }}" hint-placeholder-val="{{ true }}">
+                  <div style="width:100%;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#eceff2 0 6px,#f4f6f7 6px 12px)"></div>
+                </sc-if>
+                <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                  <span style="font-size:clamp(18px,2.4vw,26px);line-height:1.2;font-weight:400;letter-spacing:-0.01em">{{ it.title }}</span>
+                  <span style="font-size:clamp(14px,1.6vw,15px);color:#5d6670;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ it.blurb }}</span>
+                  <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#5d6670">{{ it.typeLabel }}</span>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#5d6670;white-space:nowrap">{{ it.typeLabel }}</span>
+                </sc-if>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasPages }}" hint-placeholder-val="{{ false }}">
+      <nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:56px;padding-top:16px;border-top:1px solid #1c2126;font-size:13px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase">
+        <button onClick="{{ prevPage }}" disabled="{{ isFirst }}" style="all:unset;cursor:pointer;padding:8px 0;color:{{ prevColor }}">← {{ t.prev }}</button>
+        <div style="display:flex;gap:4px">
+          <sc-for list="{{ pages }}" as="pg" hint-placeholder-count="2">
+            <button onClick="{{ pg.go }}" style="all:unset;cursor:pointer;min-width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;border:1px solid {{ pg.border }};background:{{ pg.bg }};color:{{ pg.fg }}">{{ pg.n }}</button>
+          </sc-for>
+        </div>
+        <button onClick="{{ nextPage }}" disabled="{{ isLast }}" style="all:unset;cursor:pointer;padding:8px 0;color:{{ nextColor }}">{{ t.next }} →</button>
+      </nav>
+    </sc-if>
+  </section>
+
+  <footer style="border-top:1px solid #e3e7eb;margin-top:144px;background:#ffffff">
+    <div style="max-width:1240px;margin:0 auto;padding:32px 32px 40px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:13px;color:#5d6670">
+      <span>© Jiarui Liang. All rights reserved.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;color:#1c2126">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4"><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #e3e7eb;border-radius:999px;font-size:14px" style-hover="border-color:#1c2126"><i class="fa-brands fa-{{ s.icon }}"></i></a></sc-for>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  q = new URLSearchParams(location.search);
+  lang = this.q.get('lang') === 'zh' ? 'zh' : 'en';
+  state = { site: window.SITE || null, filter: this.q.get('type') || 'all', page: Math.max(1, parseInt(this.q.get('page')) || 1), narrow: window.innerWidth < 640 };
+  perPage = 10;
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  T = {
+    en: { eyebrow: 'Catalog', title: 'Everything so far.', all: 'All', types: { photo: 'Photography', essay: 'Essays', video: 'Videos' }, one: { photo: 'Photography', essay: 'Essay', video: 'Video' }, empty: 'Nothing here yet.', undated: 'Undated', prev: 'Newer', next: 'Older', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] },
+    zh: { eyebrow: '目录', title: '全部作品。', all: '全部', types: { photo: '照片', essay: '文章', video: '视频' }, one: { photo: '照片', essay: '文章', video: '视频' }, empty: '这里暂时什么都没有。', undated: '未注明', prev: '较新', next: '较早', months: null }
+  };
+  componentDidMount() {
+    this.onResize = () => { const n = window.innerWidth < 640; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+    window.addEventListener('resize', this.onResize);
+    if (this.lang === 'zh') document.title = '目录 — 梁家瑞';
+    if (this.state.site) return;
+    let s = document.querySelector('script[data-site]');
+    if (!s) { s = document.createElement('script'); s.src = 'content.js'; s.dataset.site = '1'; document.head.appendChild(s); }
+    const done = () => window.SITE && !this.state.site && this.setState({ site: window.SITE });
+    s.addEventListener('load', done); done();
+  }
+  otherLang() {
+    const u = new URL(location.href);
+    if (this.lang === 'zh') u.searchParams.delete('lang'); else u.searchParams.set('lang', 'zh');
+    return u.pathname.split('/').pop() + u.search;
+  }
+  setUrl(f, p) {
+    const u = new URL(location.href);
+    if (f === 'all') u.searchParams.delete('type'); else u.searchParams.set('type', f);
+    if (p > 1) u.searchParams.set('page', p); else u.searchParams.delete('page');
+    history.replaceState(null, '', u);
+  }
+  setFilter(f) { this.setState({ filter: f, page: 1 }); this.setUrl(f, 1); }
+  goPage(p) { this.setState({ page: p }); this.setUrl(this.state.filter, p); window.scrollTo(0, 0); }
+  dateKey(d) { const [y = '0000', m = '00', dd = '00'] = String(d || '').split('-'); return y.padStart(4, '0') + '-' + m.padStart(2, '0') + '-' + dd.padStart(2, '0'); }
+  dateLabel(d, t) {
+    const [y, m, dd] = String(d || '').split('-');
+    if (!y) return '';
+    if (!m) return y;
+    if (!t.months) return y + '年' + parseInt(m) + '月' + (dd ? parseInt(dd) + '日' : '');
+    return (dd ? parseInt(dd) + ' ' : '') + t.months[parseInt(m) - 1] + ' ' + y;
+  }
+  renderVals() {
+    const zh = this.lang === 'zh', t = this.T[this.lang], s = this.state.site, f = this.state.filter, lq = zh ? '&lang=zh' : '';
+    const nw = this.state.narrow;
+    const base = { isEn: !zh, isZh: zh, t, otherLang: this.otherLang(), narrow: nw, wide: !nw,
+      groupCols: nw ? 'minmax(0,1fr)' : 'minmax(56px,160px) minmax(0,1fr)',
+      rowCols: nw ? '88px minmax(0,1fr)' : '136px minmax(0,1fr) auto', rowGap: nw ? '16px' : '28px' };
+    if (!s) return { ...base, chips: [], groups: [], socials: [], isEmpty: false };
+    const items = s.items.map((it, i) => ({ it, i })).sort((a, b) => this.dateKey(b.it.date).localeCompare(this.dateKey(a.it.date)) || a.i - b.i).map(x => x.it);
+    const chips = ['all', 'photo', 'essay', 'video'].map(k => ({
+      label: k === 'all' ? t.all : t.types[k], count: k === 'all' ? items.length : items.filter(i => i.type === k).length,
+      active: f === k, inactive: f !== k, onClick: () => this.setFilter(k)
+    }));
+    const view = it => {
+      const href = it.link ? it.link : it.type === 'essay' ? 'Essay.dc.html?id=' + it.slug + lq : it.type === 'photo' ? 'Series.dc.html?id=' + it.slug + lq : '#';
+      return { ...it, href, target: it.link ? '_blank' : '_self', typeLabel: t.one[it.type] + (it.link ? ' ↗' : ''), blurb: it.blurb || '', dateLabel: this.dateLabel(it.date, t), coverBg: it.cover ? 'url("' + it.cover + '")' : 'none', hasCover: !!it.cover, noCover: !it.cover };
+    };
+    const shown = items.filter(i => f === 'all' || i.type === f);
+    const pageCount = Math.max(1, Math.ceil(shown.length / this.perPage));
+    const page = Math.min(this.state.page, pageCount);
+    const slice = shown.slice((page - 1) * this.perPage, page * this.perPage);
+    const byYear = {};
+    slice.forEach(i => { const y = String(i.date || '').slice(0, 4) || t.undated; (byYear[y] = byYear[y] || []).push(view(i)); });
+    const groups = Object.keys(byYear).sort().reverse().map(y => ({ year: y, items: byYear[y] }));
+    const sec = s.sections[f];
+    const pick = k => sec && ((zh && sec[k + '_zh']) || sec[k]);
+    const pages = Array.from({ length: pageCount }, (_, k) => {
+      const n = k + 1, on = n === page;
+      return { n, go: () => this.goPage(n), border: on ? '#1c2126' : '#d3d9df', bg: on ? '#1c2126' : 'transparent', fg: on ? '#f7f8f9' : '#1c2126' };
+    });
+    return { ...base, chips, groups, socials: s.socials,
+      hasPages: pageCount > 1, pages, isFirst: page === 1, isLast: page === pageCount,
+      prevColor: page === 1 ? '#b9c2cb' : '#1c2126', nextColor: page === pageCount ? '#b9c2cb' : '#1c2126',
+      prevPage: () => page > 1 && this.goPage(page - 1), nextPage: () => page < pageCount && this.goPage(page + 1), isEmpty: shown.length === 0, emptyNote: pick('emptyNote') || t.empty };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiarui Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f7f4ee;color:#1d1b18;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:#b23a1e}img{display:block}</style>
+</helmet>
+<div style="min-height:100vh;background:#f7f4ee;color:#1d1b18;font-family:'Source Serif 4','Noto Serif SC',Georgia,serif">
+  <div style="border-bottom:1px solid #e2ddd3">
+    <header style="max-width:1120px;margin:0 auto;padding:26px 24px 20px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;justify-content:space-between">
+      <a href="Home.dc.html" style="font-size:21px;font-weight:600;letter-spacing:-0.01em">Jiarui Liang</a>
+      <nav style="display:flex;flex-wrap:wrap;gap:8px 24px;font-family:'IBM Plex Sans','Noto Sans SC',system-ui,sans-serif;font-size:14px;letter-spacing:0.02em">
+        <a href="More.dc.html?type=photo">Photography</a>
+        <a href="More.dc.html?type=essay">Essays</a>
+        <a href="More.dc.html">More</a>
+        <a href="#about">About</a>
+        <a href="index_cn.html">中文</a>
+      </nav>
+    </header>
+  </div>
+
+  <section data-screen-label="Banner" style="max-width:1120px;margin:0 auto;padding:104px 24px 88px">
+    <div style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#6b655c;margin-bottom:28px">Essays and Visual Documents</div>
+    <h1 style="margin:0;max-width:16ch;font-size:clamp(40px,6.4vw,80px);line-height:1.04;font-weight:400;letter-spacing:-0.025em;text-wrap:balance">Hi. Welcome to the personal page of <em style="font-style:italic">Jiarui Liang</em>.</h1>
+  </section>
+
+  <section data-screen-label="Features" style="max-width:1120px;margin:0 auto;padding:0 24px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid #1d1b18;padding-top:14px;margin-bottom:32px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase">
+      <span>What you will find here</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:48px 32px">
+      <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+        <a href="{{ sec.href }}" style="display:flex;flex-direction:column;gap:18px">
+          <sc-if value="{{ sec.hasCover }}" hint-placeholder-val="{{ true }}">
+            <div style="aspect-ratio:4/3;overflow:hidden;background:#e9e4da">
+              <img src="{{ sec.cover }}" alt="" style="width:100%;height:100%;object-fit:cover">
+            </div>
+          </sc-if>
+          <sc-if value="{{ sec.noCover }}" hint-placeholder-val="{{ false }}">
+            <div style="aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border:1px solid #e2ddd3;background:#f2eee6;color:#6b655c;font-style:italic;font-size:20px">{{ sec.emptyNote }}</div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+              <h3 style="margin:0;font-size:28px;font-weight:400;letter-spacing:-0.01em">{{ sec.title }}</h3>
+              <span style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;color:#6b655c">{{ sec.countLabel }}</span>
+            </div>
+            <p style="margin:0;font-size:17px;line-height:1.5;color:#4a453e;text-wrap:pretty">{{ sec.blurb }}</p>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="Latest" style="max-width:1120px;margin:0 auto;padding:120px 24px 0">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid #1d1b18;padding-top:14px;margin-bottom:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase">
+      <span>Latest</span>
+      <a href="More.dc.html" style="letter-spacing:0.08em">Everything →</a>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ latest }}" as="it" hint-placeholder-count="3">
+        <a href="{{ it.href }}" target="{{ it.target }}" style="display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid #e2ddd3">
+          <sc-if value="{{ it.hasCover }}" hint-placeholder-val="{{ true }}">
+            <div style="width:112px;aspect-ratio:4/3;overflow:hidden;background:#e9e4da"><img src="{{ it.cover }}" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+          </sc-if>
+          <sc-if value="{{ it.noCover }}" hint-placeholder-val="{{ false }}">
+            <div style="width:112px;aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#ece7dd 0 6px,#f2eee6 6px 12px)"></div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+            <span style="font-size:clamp(20px,2.4vw,26px);line-height:1.2;letter-spacing:-0.01em">{{ it.title }}</span>
+            <span style="font-size:16px;color:#6b655c;line-height:1.4">{{ it.blurb }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;color:#6b655c;white-space:nowrap">
+            <span>{{ it.typeLabel }}</span>
+            <span>{{ it.dateLabel }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="about" data-screen-label="About" style="max-width:1120px;margin:0 auto;padding:120px 24px 0">
+    <div style="border-top:1px solid #1d1b18;padding-top:14px;margin-bottom:40px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase">About</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:start">
+      <div style="aspect-ratio:3/2;overflow:hidden;background:#e9e4da"><img src="images/000016.jpg" alt="Jiarui Liang, from behind, leaning on a ledge at sunset" style="width:100%;height:100%;object-fit:cover"></div>
+      <div style="display:flex;flex-direction:column;gap:18px;font-size:19px;line-height:1.6;max-width:34em">
+        <h2 style="margin:0 0 4px;font-size:clamp(28px,3.2vw,38px);line-height:1.15;font-weight:400;letter-spacing:-0.015em">Thanks for visiting. I'm Jiarui Liang.</h2>
+        <p style="margin:0;text-wrap:pretty">In case you wanna know how to pronounce my name, here is an IPA transcription: <span style="white-space:nowrap">/liɑŋ<sup style="font-size:0.6em">35</sup> tɕia<sup style="font-size:0.6em">55</sup> ʐui<sup style="font-size:0.6em">51</sup>/</span></p>
+        <p style="margin:0;text-wrap:pretty">And here is a <a href="https://en.wikipedia.org/wiki/Standard_Chinese_phonology" style="border-bottom:1px solid #c9c2b5">decent guide to Chinese phonology</a> if you are interested. Otherwise you can simply generate the sound of my name with this <a href="https://ipa-reader.com/" style="border-bottom:1px solid #c9c2b5">IPA reader</a> (not perfectly accurate, but good enough).</p>
+        <p style="margin:0">Nice to meet you.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #e2ddd3;margin-top:140px;font-family:'IBM Plex Sans','Noto Sans SC',system-ui,sans-serif">
+    <div style="max-width:1120px;margin:0 auto;padding:56px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#6b655c">Notes</div>
+        <sc-for list="{{ notes }}" as="n" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:18px">{{ n.text }}</span><span style="font-size:12px;color:#6b655c">{{ n.stamp }}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#6b655c">Posts</div>
+        <sc-for list="{{ posts }}" as="n" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:18px">{{ n.text }}</span><span style="font-size:12px;color:#6b655c">{{ n.stamp }}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div style="font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:#6b655c">Elsewhere</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:15px">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4">
+            <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }} ↗</a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1120px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:#6b655c">© Jiarui Liang. All rights reserved.</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;latestCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:3,&quot;min&quot;:1,&quot;max&quot;:8,&quot;tsType&quot;:&quot;number&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { site: window.SITE || null };
+  componentDidMount() {
+    if (this.state.site) return;
+    let s = document.querySelector('script[data-site]');
+    if (!s) { s = document.createElement('script'); s.src = 'content.js'; s.dataset.site = '1'; document.head.appendChild(s); }
+    const done = () => window.SITE && this.setState({ site: window.SITE });
+    s.addEventListener('load', done); done();
+  }
+  view(it) {
+    const labels = { photo: 'Photography', essay: 'Essay', film: 'Film' };
+    const href = it.link ? it.link : it.type === 'essay' ? 'Essay.dc.html?id=' + it.slug : it.type === 'photo' ? 'Series.dc.html?id=' + it.slug : '#';
+    return { ...it, href, target: it.link ? '_blank' : '_self', typeLabel: labels[it.type] + (it.link ? ' ↗' : ''), dateLabel: String(it.date || '').slice(0, 4), hasCover: !!it.cover, noCover: !it.cover, blurb: it.blurb || '' };
+  }
+  renderVals() {
+    const s = this.state.site;
+    if (!s) return { sections: [], latest: [], notes: [], posts: [], socials: [] };
+    const items = [...s.items].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const n = this.props.latestCount ?? 3;
+    const sections = Object.entries(s.sections).map(([key, sec]) => {
+      const c = items.filter(i => i.type === key).length;
+      return { ...sec, href: 'More.dc.html?type=' + key, hasCover: !!sec.cover, noCover: !sec.cover, emptyNote: sec.emptyNote || '', countLabel: c ? c + (c === 1 ? ' entry' : ' entries') : '' };
+    });
+    return {
+      sections,
+      latest: items.slice(0, n).map(i => this.view(i)),
+      notes: this.props.showNotes === false ? [] : s.notes,
+      posts: this.props.showNotes === false ? [] : s.posts,
+      socials: s.socials
+    };
+  }
+}
+</script>
+</body>
+</html>

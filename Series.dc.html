@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography — Jiarui Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;family=IBM+Plex+Mono:wght@400&amp;family=Noto+Sans+SC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>body{margin:0;background:#f7f8f9;color:#1c2126;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:#4a6f8a}img{display:block}html{scroll-behavior:smooth}</style>
+</helmet>
+<div style="min-height:100vh;background:#f7f8f9;color:#1c2126;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif">
+  <div style="border-bottom:1px solid #e3e7eb">
+    <header style="max-width:1240px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between">
+      <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+        <a href="Home.dc.html" style="font-size:15px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Jiarui Liang</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500;letter-spacing:0.04em">
+          <a href="More.dc.html?type=photo">Photography</a>
+          <a href="More.dc.html?type=essay">Essays</a>
+          <a href="More.dc.html">More</a>
+          <a href="Home.dc.html#about">About</a>
+          <a href="{{ otherLang }}">中文</a>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ isZh }}" hint-placeholder-val="{{ false }}">
+        <a href="Home.dc.html?lang=zh" style="font-size:16px;font-weight:500;letter-spacing:0.2em">梁家瑞</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500;letter-spacing:0.08em">
+          <a href="More.dc.html?type=photo&amp;lang=zh">照片</a>
+          <a href="More.dc.html?type=essay&amp;lang=zh">文章</a>
+          <a href="More.dc.html?lang=zh">更多</a>
+          <a href="Home.dc.html?lang=zh#about">关于我</a>
+          <a href="{{ otherLang }}">English</a>
+        </nav>
+      </sc-if>
+    </header>
+  </div>
+
+  <section data-screen-label="Series" style="max-width:1240px;margin:0 auto;padding:72px 32px 0">
+    <a href="{{ backHref }}" style="display:inline-block;font-size:13px;font-weight:500;letter-spacing:0.08em;color:#5d6670;margin-bottom:40px">{{ t.back }}</a>
+
+    <sc-if value="{{ isStacked }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 64px;align-items:end;padding-bottom:28px;border-bottom:1px solid #1c2126">
+        <div>
+          <div style="font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670;margin-bottom:18px">{{ t.photo }} · {{ dateLabel }}</div>
+          <h1 style="margin:0;font-size:clamp(36px,5.4vw,68px);line-height:1.05;font-weight:300;letter-spacing:-0.035em;text-wrap:balance">{{ title }}</h1>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <p style="margin:0;font-size:18px;line-height:1.6;color:#3f4851;text-wrap:pretty">{{ blurb }}</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#5d6670">{{ countLabel }}</span>
+            <sc-if value="{{ canUnfold }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ toggleIndex }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid #1c2126;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;transition:background .2s,color .2s" style-hover="background:#1c2126;color:#f7f8f9">
+                <span style="display:grid;grid-template-columns:repeat(2,5px);gap:2px"><span style="width:5px;height:5px;background:currentColor"></span><span style="width:5px;height:5px;background:currentColor"></span><span style="width:5px;height:5px;background:currentColor"></span><span style="width:5px;height:5px;background:currentColor"></span></span>
+                {{ t.openIndex }}
+              </button>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isColumn }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:112px;margin-top:64px;max-width:1040px">
+        <sc-for list="{{ photos }}" as="p" hint-placeholder-count="2">
+          <figure id="{{ p.id }}" style="margin:0;display:flex;flex-direction:column;gap:14px">
+            <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ false }}">
+              <div style="aspect-ratio:3/2;width:100%;position:relative;overflow:hidden"><img src="{{ p.src }}" alt="{{ p.caption }}" loading="lazy" onError="{{ p.onError }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center"></div>
+            </sc-if>
+            <sc-if value="{{ p.bad }}" hint-placeholder-val="{{ true }}">
+              <div style="aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#eceff2 0 8px,#f4f6f7 8px 16px);font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5d6670">{{ p.src }}</div>
+            </sc-if>
+            <figcaption style="display:flex;gap:20px;align-items:baseline;font-size:14px">
+              <span style="font-size:12px;font-weight:500;letter-spacing:0.1em;color:#5d6670;font-variant-numeric:tabular-nums">{{ p.n }}</span>
+              <span>{{ p.caption }}</span>
+            </figcaption>
+          </figure>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSheet }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px 16px;margin-top:48px">
+        <sc-for list="{{ photos }}" as="p" hint-placeholder-count="6">
+          <button onClick="{{ p.open }}" style="all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:10px">
+            <div style="aspect-ratio:3/2;overflow:hidden;background:#e9ecef">
+              <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ p.src }}" alt="{{ p.caption }}" loading="lazy" onError="{{ p.onError }}" style="width:100%;height:100%;object-fit:cover;transition:opacity .3s" style-hover="opacity:0.85">
+              </sc-if>
+              <sc-if value="{{ p.bad }}" hint-placeholder-val="{{ true }}">
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#eceff2 0 8px,#f4f6f7 8px 16px);font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5d6670">{{ p.src }}</div>
+              </sc-if>
+            </div>
+            <div style="display:flex;gap:14px;align-items:baseline;font-size:13px">
+              <span style="font-size:11px;font-weight:500;letter-spacing:0.1em;color:#5d6670;font-variant-numeric:tabular-nums">{{ p.num }}</span>
+              <span>{{ p.caption }}</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSplit }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;gap:48px 56px;align-items:flex-start">
+        <aside style="position:{{ asidePos }};top:32px;flex:1 1 260px;display:flex;flex-direction:column;gap:22px;max-width:{{ asideMax }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670">{{ t.photo }} · {{ dateLabel }}</div>
+            <sc-if value="{{ canFold }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ toggleIndex }}" title="{{ t.fold }}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#1c2126" style-hover="color:#4a6f8a">← {{ t.fold }}</button>
+            </sc-if>
+          </div>
+          <h1 style="margin:0;font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:300;letter-spacing:-0.035em;text-wrap:balance">{{ title }}</h1>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:#3f4851;text-wrap:pretty">{{ blurb }}</p>
+          <sc-if value="{{ noCaptions }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid #1c2126;padding-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:46vh;overflow:auto">
+              <sc-for list="{{ photos }}" as="p" hint-placeholder-count="8">
+                <a href="#{{ p.id }}" title="{{ p.num }}" style="display:block;aspect-ratio:1;overflow:hidden;background:#e9ecef;opacity:0.85" style-hover="opacity:1">
+                  <img src="{{ p.src }}" alt="{{ p.num }}" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+                </a>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasCaptions }}" hint-placeholder-val="{{ true }}">
+          <div style="border-top:1px solid #1c2126;padding-top:14px;display:flex;flex-direction:column;gap:2px;max-height:46vh;overflow:auto">
+            <sc-for list="{{ photos }}" as="p" hint-placeholder-count="6">
+              <a href="#{{ p.id }}" style="display:flex;gap:14px;align-items:baseline;padding:5px 0;font-size:14px;color:#3f4851">
+                <span style="font-size:11px;font-weight:500;letter-spacing:0.1em;color:#5d6670;font-variant-numeric:tabular-nums">{{ p.num }}</span>
+                <span>{{ p.caption }}</span>
+              </a>
+            </sc-for>
+          </div>
+          </sc-if>
+        </aside>
+        <div style="flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:88px">
+          <sc-for list="{{ photos }}" as="p" hint-placeholder-count="2">
+            <figure id="{{ p.id }}" style="margin:0;display:flex;flex-direction:column;gap:12px;scroll-margin-top:32px">
+              <sc-if value="{{ p.ok }}" hint-placeholder-val="{{ false }}">
+                <div style="aspect-ratio:3/2;width:100%;position:relative;overflow:hidden"><img src="{{ p.src }}" alt="{{ p.caption }}" loading="lazy" onError="{{ p.onError }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center"></div>
+              </sc-if>
+              <sc-if value="{{ p.bad }}" hint-placeholder-val="{{ true }}">
+                <div style="aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#eceff2 0 8px,#f4f6f7 8px 16px);font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5d6670">{{ p.src }}</div>
+              </sc-if>
+              <figcaption style="display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#5d6670">
+                <span style="color:#1c2126">{{ p.caption }}</span>
+                <span style="font-variant-numeric:tabular-nums">{{ p.n }}</span>
+              </figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ noPhotos }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:56px;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#eceff2 0 8px,#f4f6f7 8px 16px);font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5d6670">add photos in content.js → photos: [ … ]</div>
+    </sc-if>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 48px;margin-top:120px;padding-top:16px;border-top:1px solid #1c2126">
+      <a href="{{ backHref }}" style="display:flex;flex-direction:column;gap:8px">
+        <span style="font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670">{{ t.catalog }}</span>
+        <span style="font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-0.02em">← {{ t.allPhoto }}</span>
+      </a>
+      <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ false }}">
+        <a href="{{ nextHref }}" style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right;margin-left:auto">
+          <span style="font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670">{{ t.next }}</span>
+          <span style="font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-0.02em">{{ nextTitle }} →</span>
+        </a>
+      </sc-if>
+    </div>
+  </section>
+
+  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeLb }}" style="position:fixed;inset:0;z-index:50;background:rgba(247,248,249,0.97);display:flex;flex-direction:column;padding:24px 32px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;letter-spacing:0.1em;color:#5d6670">
+        <span style="font-variant-numeric:tabular-nums">{{ lb.n }}</span>
+        <button onClick="{{ closeLb }}" style="all:unset;cursor:pointer;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#1c2126;padding:10px 0">{{ t.close }} ✕</button>
+      </div>
+      <div style="flex:1;min-height:0;display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:16px">
+        <button onClick="{{ prevLb }}" style="all:unset;cursor:pointer;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:300;color:#1c2126">←</button>
+        <img ref="{{ lbImgRef }}" alt="" style="width:100%;height:100%;max-height:78vh;object-fit:contain">
+        <button onClick="{{ nextLb }}" style="all:unset;cursor:pointer;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:300;color:#1c2126">→</button>
+      </div>
+      <div style="text-align:center;font-size:15px;padding-top:16px;min-height:22px">{{ lb.caption }}</div>
+    </div>
+  </sc-if>
+
+  <footer style="border-top:1px solid #e3e7eb;margin-top:144px;background:#ffffff">
+    <div style="max-width:1240px;margin:0 auto;padding:32px 32px 40px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:13px;color:#5d6670">
+      <span>© Jiarui Liang. All rights reserved.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;color:#1c2126">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4"><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #e3e7eb;border-radius:999px;font-size:14px" style-hover="border-color:#1c2126"><i class="fa-brands fa-{{ s.icon }}"></i></a></sc-for>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;column&quot;,&quot;sheet&quot;,&quot;split&quot;],&quot;default&quot;:&quot;column&quot;,&quot;tsType&quot;:&quot;'column' | 'sheet' | 'split'&quot;}}">
+class Component extends DCLogic {
+  state = { site: window.SITE || null, failed: {}, lb: -1, open: null, wide: window.innerWidth >= 900 };
+  lbImgRef = React.createRef();
+  q = new URLSearchParams(location.search);
+  lang = this.q.get('lang') === 'zh' ? 'zh' : 'en';
+  T = {
+    en: { back: '← All photography', photo: 'Photography', next: 'Next project', catalog: 'Catalog', allPhoto: 'All photography', openIndex: 'Index', fold: 'Fold', close: 'Close', count: n => n + (n === 1 ? ' photograph' : ' photographs') },
+    zh: { back: '← 全部照片', photo: '照片', next: '下一个项目', catalog: '目录', allPhoto: '全部照片', openIndex: '索引', fold: '收起', close: '关闭', count: n => n + ' 张照片' }
+  };
+  componentDidMount() {
+    this.onKey = e => {
+      if (this.state.lb < 0) return;
+      if (e.key === 'Escape') this.setState({ lb: -1 });
+      if (e.key === 'ArrowRight') this.step(1);
+      if (e.key === 'ArrowLeft') this.step(-1);
+    };
+    window.addEventListener('keydown', this.onKey);
+    this.onResize = () => { const w = window.innerWidth >= 900; if (w !== this.state.wide) this.setState({ wide: w }); };
+    window.addEventListener('resize', this.onResize);
+    if (this.state.site) return;
+    let s = document.querySelector('script[data-site]');
+    if (!s) { s = document.createElement('script'); s.src = 'content.js'; s.dataset.site = '1'; document.head.appendChild(s); }
+    const done = () => window.SITE && !this.state.site && this.setState({ site: window.SITE });
+    s.addEventListener('load', done); done();
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() {
+    if (this.current) document.title = this.current.title + ' — Jiarui Liang';
+    const img = this.lbImgRef.current, p = this.photoList && this.photoList[this.state.lb];
+    if (img && p && img.getAttribute('src') !== p.src) { img.src = p.src; img.alt = p.caption; }
+  }
+  toggleIndex() {
+    const figs = [...document.querySelectorAll('figure[id^="p-"]')];
+    const anchor = figs.find(f => f.getBoundingClientRect().bottom > 80);
+    const id = anchor && window.scrollY > 200 ? anchor.id : null;
+    this.setState(s => ({ open: !this.isOpen(s) }), () => {
+      if (!id) return;
+      requestAnimationFrame(() => { const el = document.getElementById(id); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 32); });
+    });
+  }
+  isOpen(s) { const it = this.current; return s.open != null ? s.open : !!(it && it.sidebar === 'open'); }
+  step(d) { const n = this.count || 1; this.setState(s => ({ lb: (s.lb + d + n) % n })); }
+  otherLang() {
+    const u = new URL(location.href);
+    if (this.lang === 'zh') u.searchParams.delete('lang'); else u.searchParams.set('lang', 'zh');
+    return u.pathname.split('/').pop() + u.search;
+  }
+  renderVals() {
+    const zh = this.lang === 'zh', t = this.T[this.lang], s = this.state.site, lq = zh ? '&lang=zh' : '';
+    const base = { isEn: !zh, isZh: zh, t, otherLang: this.otherLang(), backHref: 'More.dc.html?type=photo' + lq,
+      closeLb: e => { if (e.target === e.currentTarget) this.setState({ lb: -1 }); },
+      prevLb: e => { e.stopPropagation(); this.step(-1); }, nextLb: e => { e.stopPropagation(); this.step(1); } };
+    if (!s) return { ...base, title: '', dateLabel: '', blurb: '', countLabel: '', photos: [], socials: [], isStacked: true, isColumn: true };
+    const series = [...s.items].filter(i => i.type === 'photo').sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const id = this.q.get('id');
+    const it = (id ? series.find(i => i.slug === id) : null) || series[0];
+    this.current = it;
+    if (!it) return { ...base, title: 'Not found', photos: [], socials: s.socials };
+    let layout = this.q.get('layout') || it.layout || this.props.layout || 'split';
+    const foldable = layout === 'split' && this.q.get('fold') !== '0';
+    const open = this.isOpen(this.state);
+    if (foldable) layout = open ? 'split' : 'column';
+    const demoImgs = ['images/000016.jpg', 'images/header.jpg', 'images/000001.jpg', 'images/000014.jpg'];
+    const demo = this.q.get('demo') === '1';
+    let ph = (it.photos || []).filter(p => p && p.src);
+    if (demo) ph = ph.map((p, i) => ({ ...p, src: demoImgs[i % demoImgs.length] }));
+    this.count = ph.length;
+    const pad = n => String(n).padStart(2, '0');
+    const photos = ph.map((p, i) => {
+      const bad = !!this.state.failed[p.src];
+      return { src: p.src, caption: p.caption || '', id: 'p-' + pad(i + 1), num: pad(i + 1), n: pad(i + 1) + ' / ' + pad(ph.length),
+        ok: !bad, bad, onError: () => this.setState(st => ({ failed: { ...st.failed, [p.src]: true } })),
+        open: () => this.setState({ lb: i }) };
+    });
+    this.photoList = photos;
+    const next = series[series.indexOf(it) + 1] || (series.length > 1 ? series[0] : null);
+    const lb = photos[this.state.lb];
+    return {
+      ...base, title: it.title, dateLabel: String(it.date || '').slice(0, 4), blurb: it.blurb || '',
+      countLabel: ph.length ? t.count(ph.length) : '', photos, socials: s.socials, noPhotos: ph.length === 0,
+      hasCaptions: photos.some(p => p.caption), noCaptions: !photos.some(p => p.caption),
+      asidePos: this.state.wide ? 'sticky' : 'static', asideMax: this.state.wide ? '320px' : '100%',
+      canUnfold: foldable && !open, canFold: foldable && open, toggleIndex: () => this.toggleIndex(),
+      isStacked: layout !== 'split', isColumn: layout === 'column', isSheet: layout === 'sheet', isSplit: layout === 'split',
+      lbOpen: !!lb && layout === 'sheet', lb: lb || {}, lbImgRef: this.lbImgRef,
+      hasNext: !!next && next !== it, nextTitle: next ? next.title : '',
+      nextHref: next ? 'Series.dc.html?id=' + next.slug + lq + (demo ? '&demo=1' : '') : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

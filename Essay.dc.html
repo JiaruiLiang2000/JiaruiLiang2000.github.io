@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essay — Jiarui Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Noto+Serif+SC:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>body{margin:0;background:#f7f8f9;color:#1c2126;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:#4a6f8a}img{display:block}</style>
+</helmet>
+<div style="min-height:100vh;background:#f7f8f9;color:#1c2126;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif">
+  <div style="border-bottom:1px solid #e3e7eb">
+    <header style="max-width:1240px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;justify-content:space-between">
+      <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+        <a href="Home.dc.html" style="font-size:15px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Jiarui Liang</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500;letter-spacing:0.04em">
+          <a href="More.dc.html?type=photo">Photography</a>
+          <a href="More.dc.html?type=essay">Essays</a>
+          <a href="More.dc.html">More</a>
+          <a href="Home.dc.html#about">About</a>
+          <a href="{{ otherLang }}">中文</a>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ isZh }}" hint-placeholder-val="{{ false }}">
+        <a href="Home.dc.html?lang=zh" style="font-size:16px;font-weight:500;letter-spacing:0.2em">梁家瑞</a>
+        <nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;font-weight:500;letter-spacing:0.08em">
+          <a href="More.dc.html?type=photo&amp;lang=zh">照片</a>
+          <a href="More.dc.html?type=essay&amp;lang=zh">文章</a>
+          <a href="More.dc.html?lang=zh">更多</a>
+          <a href="Home.dc.html?lang=zh#about">关于我</a>
+          <a href="{{ otherLang }}">English</a>
+        </nav>
+      </sc-if>
+    </header>
+  </div>
+
+  <article data-screen-label="Essay" style="max-width:720px;margin:0 auto;padding:88px 32px 0">
+    <a href="{{ backHref }}" style="display:inline-block;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif;font-size:13px;color:#5d6670;margin-bottom:40px">{{ t.back }}</a>
+    <div style="font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670;margin-bottom:18px">{{ t.essay }} · {{ dateLabel }}</div>
+    <h1 style="margin:0;font-size:clamp(36px,5.4vw,60px);line-height:1.1;font-weight:300;letter-spacing:-0.03em;text-wrap:balance">{{ title }}</h1>
+    <sc-if value="{{ hasBlurb }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:20px 0 0;font-size:22px;line-height:1.45;font-style:italic;color:#3f4851">{{ blurb }}</p>
+    </sc-if>
+    <sc-if value="{{ hasSubstack }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ substack }}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:28px;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;padding:10px 18px;border:1px solid #1c2126;transition:background .2s,color .2s" style-hover="background:#1c2126;color:#f7f8f9">{{ t.substack }}</a>
+    </sc-if>
+    <sc-if value="{{ hasCover }}" hint-placeholder-val="{{ false }}">
+      
+    </sc-if>
+    <div style="height:1px;background:#1c2126;margin:48px 0"></div>
+    <sc-if value="{{ isExternal }}" hint-placeholder-val="{{ false }}">
+      <a href="{{ link }}" target="_blank" rel="noopener" style="display:inline-flex;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif;font-size:15px;padding:12px 20px;border:1px solid #1c2126">{{ t.external }}</a>
+    </sc-if>
+    <sc-if value="{{ notFound }}" hint-placeholder-val="{{ false }}">
+      <p style="font-size:20px;font-style:italic;color:#5d6670">This essay couldn't be found. <a href="More.dc.html" style="border-bottom:1px solid #b9c2cb">Back to the catalog</a>.</p>
+    </sc-if>
+    
+    <div ref="{{ bodyRef }}" style="font-family: 'Source Serif 4','Noto Serif SC',Georgia,serif; font-size: 20px; line-height: 1.72; text-wrap: pretty; color: #1c2126; position: static"></div><div style="display:flex;margin-top:96px;padding-top:16px;border-top:1px solid #1c2126">
+      <a href="{{ backHref }}" style="display:flex;flex-direction:column;gap:8px;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif">
+        <span style="font-size:12px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:#5d6670">{{ t.catalog }}</span>
+        <span style="font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-0.02em">← {{ t.allEssays }}</span>
+      </a>
+    </div>
+  </article>
+
+  <footer style="border-top:1px solid #e3e7eb;margin-top:140px;font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif">
+    <div style="max-width:1240px;margin:0 auto;padding:32px 32px 40px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;font-size:13px;color:#5d6670">
+      <span>© Jiarui Liang. All rights reserved.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;color:#1c2126">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="4"><a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.label }}" title="{{ s.label }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #e3e7eb;border-radius:999px;font-size:14px" style-hover="border-color:#1c2126"><i class="fa-brands fa-{{ s.icon }}"></i></a></sc-for>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+  T = {
+    en: { back: '← All essays', essay: 'Essay', next: 'Next essay', external: 'Read it where it was published ↗', substack: 'Also on Substack ↗', catalog: 'Catalog', allEssays: 'All essays' },
+    zh: { back: '← 全部文章', essay: '文章', next: '下一篇', external: '阅读原文 ↗', substack: '在 Substack 上阅读 ↗', catalog: '目录', allEssays: '全部文章' }
+  };
+  otherLang() {
+    const u = new URL(location.href);
+    if (this.lang === 'zh') u.searchParams.delete('lang'); else u.searchParams.set('lang', 'zh');
+    return u.pathname.split('/').pop() + u.search;
+  }
+  chrome() {
+    const zh = this.lang === 'zh';
+    return { isEn: !zh, isZh: zh, t: this.T[this.lang], otherLang: this.otherLang(), backHref: 'More.dc.html?type=essay' + (zh ? '&lang=zh' : '') };
+  }
+  state = { site: window.SITE || null, html: null };
+  bodyRef = React.createRef();
+  componentDidMount() {
+    if (this.state.site) return this.loadBody();
+    let s = document.querySelector('script[data-site]');
+    if (!s) { s = document.createElement('script'); s.src = 'content.js'; s.dataset.site = '1'; document.head.appendChild(s); }
+    const done = () => window.SITE && this.setState({ site: window.SITE }, () => this.loadBody());
+    s.addEventListener('load', done); done();
+  }
+  item() {
+    const s = this.state.site; if (!s) return null;
+    const id = new URLSearchParams(location.search).get('id');
+    const essays = this.essays();
+    return id ? s.items.find(i => i.slug === id) : essays[0];
+  }
+  essays() {
+    return [...this.state.site.items].filter(i => i.type === 'essay').sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+  async loadBody() {
+    const it = this.item();
+    if (!it || !it.file || this.loading) return;
+    this.loading = true;
+    let md = '';
+    try { const r = await fetch(it.file); md = r.ok ? await r.text() : ''; } catch (e) {}
+    for (let i = 0; i < 50 && !window.marked; i++) await new Promise(r => setTimeout(r, 100));
+    const html = window.marked ? window.marked.parse(md) : md.split(/\n{2,}/).map(p => '<p>' + p + '</p>').join('');
+    this.setState({ html });
+  }
+  componentDidUpdate() {
+    const el = this.bodyRef.current, it = this.item();
+    if (it) document.title = it.title + ' — Jiarui Liang';
+    if (!el || this.state.html == null || el.dataset.done === this.state.html.length + '') return;
+    el.innerHTML = this.state.html; el.dataset.done = this.state.html.length + '';
+    const st = {
+      p: 'margin:0 0 1.15em', h2: 'font-size:30px;font-weight:400;line-height:1.2;letter-spacing:-0.01em;margin:1.8em 0 0.6em',
+      h3: 'font-size:23px;font-weight:600;margin:1.6em 0 0.5em', blockquote: 'margin:1.5em 0;padding:0 0 0 24px;border-left:1px solid #1c2126;font-style:italic;color:#3f4851',
+      img: 'width:100%;height:auto;margin:2em 0 0.6em', a: 'border-bottom:1px solid #b9c2cb', hr: 'border:0;border-top:1px solid #e3e7eb;margin:2.5em 0',
+      ul: 'margin:0 0 1.15em;padding-left:1.2em', ol: 'margin:0 0 1.15em;padding-left:1.2em', em: 'font-style:italic',
+      code: "font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:0.85em;background:#eceff2;padding:1px 5px"
+    };
+    Object.entries(st).forEach(([t, css]) => el.querySelectorAll(t).forEach(n => n.style.cssText += ';' + css));
+    el.querySelectorAll('img.haiku').forEach(n => n.style.cssText += ';width:min(240px,62%);margin:2.2em auto 1.2em;box-shadow:0 1px 0 #d3d9df');
+    el.querySelectorAll('.translation').forEach(n => n.style.cssText += ";font-family:'Noto Sans SC','Hanken Grotesk',system-ui,sans-serif;font-weight:400;font-size:0.8em;line-height:1.85;letter-spacing:0.06em;color:#3f4851;text-align:center;margin:0 0 2.4em");
+    el.querySelectorAll('img').forEach(img => { if (img.alt) { const c = document.createElement('div'); c.textContent = img.alt; c.style.cssText = "font-family:'Hanken Grotesk','Noto Sans SC',system-ui,sans-serif;font-size:13px;color:#5d6670;margin:0 0 2em"; img.after(c); } });
+  }
+  renderVals() {
+    const s = this.state.site;
+    if (!s) return { ...this.chrome(), title: '', dateLabel: '', socials: [], bodyRef: this.bodyRef };
+    const it = this.item();
+    if (!it) return { ...this.chrome(), title: 'Not found', dateLabel: '', notFound: true, socials: s.socials, bodyRef: this.bodyRef };
+    const list = this.essays(), idx = list.indexOf(it), next = list[idx + 1];
+    return {
+      ...this.chrome(), title: it.title, dateLabel: String(it.date || '').slice(0, 4), blurb: it.blurb || '', hasBlurb: !!it.blurb,
+      cover: it.cover, hasCover: !!it.cover, isExternal: !!it.link && !it.file, link: it.link || '', hasSubstack: !!it.substack, hasCover: !!it.cover, coverBg: it.cover ? 'url("' + it.cover + '")' : 'none', substack: it.substack || '',
+      notFound: false, bodyRef: this.bodyRef, socials: s.socials,
+      hasNext: !!next, nextTitle: next ? next.title : '',
+      nextHref: next ? (next.link || 'Essay.dc.html?id=' + next.slug + (this.lang === 'zh' ? '&lang=zh' : '')) : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

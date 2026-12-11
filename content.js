@@ -43,7 +43,7 @@ window.SITE = {
       type: "essay",
       slug: "gta6-game-of-our-time",
       title: "What GTA6 Tells Us as the Game of Our Time",
-      date: "2025",                   // TODO: publish date, e.g. "2025-11-03"
+      date: "2026-12-06",                   // TODO: publish date, e.g. "2025-11-03"
       blurb: "Despite our fears, we dance for this oasis.",
       cover: "images/essays/gta6/cover.webp",
       file: "essays/gta6-game-of-our-time.md",

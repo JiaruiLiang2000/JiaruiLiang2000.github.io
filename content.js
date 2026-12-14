@@ -54,7 +54,7 @@ window.SITE = {
       slug: "etude-of-geometry",
       title: "Etude of Geometry",
       date: "2023",                  // TODO: confirm date
-      blurb: "Put these geometric patterns together, and you've found the way to cut corners on the long march towards becoming a photography master... This will be my last time doing it.",
+      blurb: "Put some geometric patterns together, and you've found the way to cut corners on the long march towards a photography master... Well, it's gonna be my last time doing this.",
       cover: "images/Geometry/000025.JPG",
       layout: "split",
       sidebar: "folded",
